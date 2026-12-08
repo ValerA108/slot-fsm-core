@@ -12,7 +12,7 @@ Extracted from a commercial project for portfolio purposes.
 ## Why
 
 Boolean flags (`isFreeBonusGame`, `isBonusGame`, …) create 2ⁿ combinations — most invalid.
-FSM makes **illegal states unrepresentable** (DDD). 12 explicit states, 12 valid configurations.
+FSM makes **illegal states unrepresentable** (DDD). **12 explicit states** instead of 64 flag combinations (≈8 valid).
 
 ## Usage
 
