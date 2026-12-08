@@ -17,8 +17,12 @@ export class SpinMachine {
     #enter = {};
     #exit = {};
 
-    get current() { return this.#state; }
-    can(evt) { return Boolean(this.#transitions[this.#state]?.[evt]); }
+    get current() {
+        return this.#state;
+    }
+    can(evt) {
+        return Boolean(this.#transitions[this.#state]?.[evt]);
+    }
 
     transition(evt) {
         const NEXT = this.#transitions[this.#state]?.[evt];
@@ -26,13 +30,18 @@ export class SpinMachine {
             console.warn(`[SpinMachine] invalid: ${this.#state} --${evt}-->`);
             return false;
         }
-        const PREV = this.#state;
-        this.#exit[PREV]?.();
+        this.#exit[this.#state]?.();
         this.#state = NEXT;
         this.#enter[NEXT]?.();
 
         return true;
     }
-    onEnter(state, fn) { this.#enter[state] = fn; return this; }
-    onExit(state, fn)  { this.#exit[state] = fn;  return this; }
+    onEnter(state, fn) {
+        this.#enter[state] = fn;
+        return this;
+    }
+    onExit(state, fn)  {
+        this.#exit[state] = fn;
+        return this;
+    }
 }

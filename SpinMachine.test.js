@@ -11,11 +11,11 @@ describe('SpinMachine', () => {
 
 
         // ДЕЙСТВИЕ
-        const result = machine.transition('SPIN');
+        const RESULT = machine.transition('SPIN');
 
         // ОЖИДАЮ
         expect(machine.current).toBe('SPINNING');
-        expect(result).toBe(true);
+        expect(RESULT).toBe(true);
     });
     it('нажатие STOP из IDLE метод вернул false', () => {
 
